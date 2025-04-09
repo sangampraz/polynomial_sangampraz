@@ -14,7 +14,7 @@ using std::stringstream;
 using std::showpos;
 using std::fixed;
 using std::setprecision;
-
+ 
 /**
  * Constructor
  * Initializes a polynomial of a given degree and sets all coefficients to 0.0
@@ -23,7 +23,7 @@ using std::setprecision;
 Polynomial::Polynomial(size_t degree) : _degree(degree) {
     _coefficients = new float[_degree + 1];                 // allocates memory for (_degree + 1) coefficients
     for (size_t i = 0; i <= _degree; i++) {
-        _coefficients[i] = 0.0;                             // sets each coefficient to 0.0
+        _coefficients[i] = 0.0f;                             // sets each coefficient to 0.0f
     }
 }
 
@@ -69,12 +69,12 @@ const Polynomial Polynomial::Sum(const Polynomial& rhs) const {
     size_t newDegree = std::max(_degree, rhs._degree);         // determine the maximum degree between two polynomials
     float* newCoefficients = new float[newDegree+1];                // allocates memory to hold new coefficients
     for (size_t i = 0; i <= newDegree; i++) {
-        newCoefficients[i] = 0.0;                                   // initialize all new coefficients to 0.0
+        newCoefficients[i] = 0.0f;                                   // initialize all new coefficients to 0.0f
     }
     for (size_t i = 0; i <= _degree; i++) {
         newCoefficients[i] += _coefficients[i];                     // adds coefficients from this polynomial
     }
-    for (size_t i = 0; i<= rhs._degree; i++) {
+    for (size_t i = 0; i <= rhs._degree; i++) {
         newCoefficients[i] += rhs._coefficients[i];                 // adds coefficients from other polynomial
     }
     Polynomial result(newDegree, newCoefficients);                  // creates a new polynomial from the resulting coefficients
@@ -92,7 +92,7 @@ const Polynomial Polynomial::Subtract(const Polynomial& rhs) const {
     size_t newDegree = std::max(_degree, rhs._degree);         // determine the maximum degree of two polynomial
     float* newCoefficients = new float[newDegree+1];                // allocate memory to hold new coefficients
     for (size_t i = 0; i <= newDegree; i++) {
-        newCoefficients[i] = 0.0;                                   // initialize all new coefficients to 0.0
+        newCoefficients[i] = 0.0f;                                   // initialize all new coefficients to 0.0f
     }
     for (size_t i = 0; i <= _degree; i++) {
         newCoefficients[i] += _coefficients[i];                     // adds coefficients from this polynomial
@@ -178,7 +178,7 @@ const Polynomial Polynomial::Derive() const {
  * @return              the result of the polynomial after evaluating at x
  */
 float Polynomial::Evaluate(float x) const {
-    float value = 0.0f;                                                     // initialize value to 0.0
+    float value = 0.0f;                                                     // initialize value to 0.0f
     float xPower = 1.0f;                                                    // x power 0 is 1
     for (size_t i = 0; i <= _degree; i++) {
         value += _coefficients[i] * xPower;                                 // adds the coefficient after multiplying by the exponent with x
@@ -201,7 +201,7 @@ const Polynomial &Polynomial::operator=(const Polynomial& rhs) {
     this->_degree = rhs._degree;                                            // copy the degree from other polynomial
     this->_coefficients = new float[rhs._degree + 1];                       // allocates memory for new coefficients
     for (size_t i = 0; i <= this->_degree; ++i) {
-        this->_coefficients[i] = rhs._coefficients[i];                      // copy each  coefficients
+        this->_coefficients[i] = rhs._coefficients[i];                      // copy each  coefficient
     }
     return *this;                                                           // returns this object by reference
 }
