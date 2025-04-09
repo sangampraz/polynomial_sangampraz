@@ -2,17 +2,11 @@
 # Start Up Code for Polynomial Class
 
 ## Reflection
-> This part of the assignment is to get you primed into writing README files for your portfolio,
+Short reflection about this assignment:
+This lab was a great introduction to working with dynamic memory and classes in C++. I found the basic structure of the Polynomial class and implementing operations like addition and subtraction to be relatively straightforward. However, managing memory correctly was a real challenge, especially while implementing the rule of three. I wasn’t fully prepared for how tricky it would be to avoid memory leaks and ensure everything was cleaned up properly. To overcome this, I used debugging tools and carefully reviewed my code, learning a lot in the process. What I liked most about the assignment was how it connected abstract math concepts to real code, making the logic feel more meaningful. The part I liked least was tracking down memory issues, which was time-consuming but ultimately a valuable learning experience.
 
-Write a short reflection about this assignment. This can include:
-- What was easy?
-- What was hard?
-- Was I ready for this assignment?
-- What were my challenges? How did I overcome these challenges?
-- What I liked about the assignment?
-- What I didn't like about the assignment?
+![image](https://github.com/user-attachments/assets/de254231-6ca5-4050-a97d-8b3d2a409204)
 
-Additionally, include an image of your program running here.
 
 ## Purpose
 The goal of this lab is to practice dynamic memory with a simple class. Additionally, you will have the opportunity to practice command line compilation and memory leak checking using valgrind.
