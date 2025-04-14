@@ -15,6 +15,7 @@ using std::showpos;
 using std::fixed;
 using std::setprecision;
 
+
 /**
  * Constructor
  * Initializes a polynomial of a given degree and sets all coefficients to 0.0
@@ -28,6 +29,7 @@ Polynomial::Polynomial(size_t degree) : _degree(degree) {
     }
 
 }
+
 
 /**
  * Constructor
@@ -44,6 +46,7 @@ Polynomial:: Polynomial(size_t degree, const float* coefficients) : _degree(degr
 
 }
 
+
 /**
  * Copy Constructor
  * @param other         the polynomial to copy from
@@ -56,6 +59,7 @@ Polynomial::Polynomial(const Polynomial& other) : _degree(other._degree) {
     }
 }
 
+
 /**
  * Destructor
  * Frees dynamically allocated memory for coefficients
@@ -63,6 +67,7 @@ Polynomial::Polynomial(const Polynomial& other) : _degree(other._degree) {
 Polynomial::~Polynomial() {
     delete[] _coefficients;                                 // deallocate memory to avoid memory leak
 }
+
 
 /**
  * Sum
@@ -91,6 +96,7 @@ const Polynomial Polynomial::Sum(const Polynomial& rhs) const {
     return result;                                                  // return the result polynomial
 }
 
+
 /**
  * Subtract
  * Subtracts another polynomial from this polynomial
@@ -118,6 +124,7 @@ const Polynomial Polynomial::Subtract(const Polynomial& rhs) const {
     return result;                                                  // return the result polynomial
 }
 
+
 /**
  * Minus
  * Produce the opposite of this polynomial
@@ -134,6 +141,7 @@ const Polynomial Polynomial::Minus()const {
     delete[] newCoefficients;                                       // deallocates the array memory
     return result;                                                  // return the result polynomial
 }
+
 
 /**
  * Multiply
@@ -160,14 +168,48 @@ const Polynomial Polynomial::Multiply(const Polynomial& rhs)const {
     return result;                                                  // returns the result polynomial
 }
 
+
+/**
+ * Divide
+ * Performs polynomial long division of this by rhs
+ * @param rhs           The divisor polynomial
+ * @return              A new Polynomial representing the quotient
+ */
 const Polynomial Polynomial::Divide(const Polynomial& rhs)const{
-    return Polynomial(0);
+    if (_degree < rhs._degree) {                                    // degree of dividend needs to be greater than divisor or else result is zero
+        float zero = 0.0f;
+        return Polynomial(0, &zero);
+    }
+
+    size_t quotientDegree = _degree - rhs._degree;                      // degree of the quotient polynomial
+    float* quotientCoefficient = new float[quotientDegree + 1] {0.0f};  // allocates memory to hold quotient coefficients, initializing all to 0.0f
+    float* dividentCoefficient = new float[_degree + 1];                // allocates memory to copy dividend coefficients for modification during division
+
+    for (size_t i = 0; i <= _degree; i++) {
+        dividentCoefficient[i] = _coefficients[i];
+    }
+
+    for (int i = static_cast<int>(_degree); i >= static_cast<int>(rhs._degree); i--) {                  // perform long division starting from the highest degree term to divisor's degree
+        float leadingCoefficient = dividentCoefficient[i] / rhs._coefficients[rhs._degree];             // calculate the current leading coefficient for the quotient
+        quotientCoefficient[i - rhs._degree] = leadingCoefficient;
+
+        for (size_t j = 0; j <= rhs._degree; j++) {
+            dividentCoefficient[i - rhs._degree + j] -= rhs._coefficients[j] * leadingCoefficient;      // subtract (divisor * leadingCoefficient) from the appropriate terms in the dividend
+        }
+    }
+
+    Polynomial result(quotientDegree, quotientCoefficient);             // creates result polynomial
+    delete[] quotientCoefficient;                                       // deletes dynamically allocated memory
+    delete[] dividentCoefficient;                                       // deletes dynamically allocated memory
+    return result;
 }
+
 
 const Polynomial Polynomial::Divide(const Polynomial& rhs, Polynomial& remainder)const{
     remainder = Polynomial(0);
     return Polynomial(0);
 }
+
 
 /**
  * Derive
@@ -192,6 +234,7 @@ const Polynomial Polynomial::Derive() const {
     return result;                                                          // returns the result polynomial
 }
 
+
 /**
  * Evaluate
  * Evaluates the polynomial at a given x value
@@ -213,6 +256,7 @@ float Polynomial::Integrate(float start, float end)const{
     return 0.0;
 }
 
+
 /**
  * Assignment Operator
  * Assigns values from another polynomial to this polynomial
@@ -231,6 +275,7 @@ const Polynomial &Polynomial::operator=(const Polynomial& rhs) {
     return *this;                                                           // returns this object by reference
 }
 
+
 /**
  *ToString
  * Converts the polynomial to a string representation.
@@ -244,6 +289,7 @@ string Polynomial::ToString()const{
     ss << showpos << fixed << setprecision(2) << _coefficients[0];
     return ss.str();
 }
+
 
 /**
  * Equals
@@ -265,6 +311,7 @@ bool Polynomial::Equals(const Polynomial &rhs) const {
     return true;
 }
 
+
 /**
  *Write
  * Writes the polynomial to an output stream.
@@ -278,6 +325,7 @@ ostream& Polynomial::Write(ostream& output)const{
     }
     return output;
 }
+
 
 /**
  *Read
